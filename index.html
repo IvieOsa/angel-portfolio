@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angel Agbontaen — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Patrick Hand', cursive; min-height: 100vh; overflow-x: hidden; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24' viewBox='0 0 20 24'%3E%3Cpolygon points='0,0 0,20 5,15 8,22 11,21 8,13 14,13' fill='white' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") 0 0, auto; }
+
+  .desktop { min-height: 100vh; background: linear-gradient(180deg, #4a9fd4 0%, #6ab8e8 25%, #7ec8f0 40%, #5aab3a 60%, #4a9a2e 70%, #3d8525 100%); position: relative; padding: 40px 20px 80px; }
+  .cloud { position: absolute; background: rgba(255,255,255,0.85); border-radius: 50px; filter: blur(2px); }
+  .cloud::before, .cloud::after { content: ''; position: absolute; background: rgba(255,255,255,0.85); border-radius: 50%; }
+  .c1 { width: 120px; height: 35px; top: 8%; left: 5%; } .c1::before { width: 60px; height: 60px; top: -30px; left: 15px; } .c1::after { width: 45px; height: 45px; top: -20px; left: 50px; }
+  .c2 { width: 160px; height: 40px; top: 15%; left: 55%; } .c2::before { width: 70px; height: 70px; top: -38px; left: 20px; } .c2::after { width: 55px; height: 55px; top: -28px; left: 70px; }
+  .c3 { width: 100px; height: 30px; top: 5%; left: 30%; } .c3::before { width: 50px; height: 50px; top: -28px; left: 10px; } .c3::after { width: 38px; height: 38px; top: -18px; left: 42px; }
+  .c4 { width: 130px; height: 35px; top: 22%; right: 8%; } .c4::before { width: 60px; height: 60px; top: -35px; left: 18px; } .c4::after { width: 48px; height: 48px; top: -22px; left: 58px; }
+  .hill { position: absolute; bottom: 0; left: -10%; width: 120%; height: 45%; background: radial-gradient(ellipse 60% 100% at 50% 100%, #5ab832 0%, #4a9a2e 50%, #3d8525 100%); border-radius: 50% 50% 0 0; }
+
+  .taskbar { position: fixed; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(180deg, #245edc 0%, #1540a8 30%, #1848c8 60%, #1035a0 100%); display: flex; align-items: center; padding: 0 8px; z-index: 100; border-top: 2px solid #4a7fff; }
+  .start-btn { background: linear-gradient(180deg, #5cb85c 0%, #3a9a3a 40%, #2d7d2d 100%); border: 1px solid #1a5a1a; border-radius: 12px; padding: 3px 14px 3px 8px; color: white; font-family: 'Fredoka One', cursive; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .taskbar-time { margin-left: auto; color: white; font-size: 12px; background: rgba(0,0,80,0.3); padding: 4px 10px; border: 1px solid rgba(255,255,255,0.2); font-family: 'Patrick Hand', cursive; }
+
+  .desktop-icons { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 20px; }
+  .page-label { font-family: 'Fredoka One', cursive; font-size: 13px; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px; background: rgba(0,0,0,0.2); padding: 4px 16px; border-radius: 20px; }
+  .folders-row { display: flex; gap: 50px; justify-content: center; flex-wrap: wrap; padding: 20px; }
+
+  .folder-wrapper { display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; animation: floatIn 0.5s ease both; }
+  .folder-wrapper:nth-child(1) { animation-delay: 0.1s; }
+  .folder-wrapper:nth-child(2) { animation-delay: 0.25s; }
+  .folder-wrapper:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes floatIn { from { opacity: 0; transform: translateY(30px) scale(0.8); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+  .folder { width: 160px; height: 130px; position: relative; transition: transform 0.15s ease, filter 0.15s ease; filter: drop-shadow(3px 6px 8px rgba(0,0,0,0.35)); }
+  .folder:hover { transform: scale(1.06) translateY(-4px); filter: drop-shadow(4px 10px 14px rgba(0,0,0,0.45)); }
+  .folder:active { transform: scale(0.97); }
+  .folder-svg { width: 100%; height: 100%; }
+  .folder-label { font-family: 'Fredoka One', cursive; font-size: 15px; color: white; text-shadow: 1px 1px 3px rgba(0,0,0,0.9); text-align: center; max-width: 170px; line-height: 1.2; background: rgba(0,60,160,0.6); padding: 3px 10px; border-radius: 3px; }
+  .folder-wrapper.selected .folder-label { background: rgba(0,60,160,0.9); outline: 1px dashed rgba(255,255,255,0.6); }
+  .folder-text { font-family: 'Fredoka One', cursive; font-size: 18px; text-anchor: middle; paint-order: stroke; stroke-width: 3px; stroke-linejoin: round; }
+
+  .hint { position: fixed; bottom: 50px; left: 50%; transform: translateX(-50%); color: white; font-size: 13px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); background: rgba(0,0,0,0.3); padding: 5px 16px; border-radius: 20px; pointer-events: none; animation: pulse 2s ease-in-out infinite; z-index: 50; }
+  @keyframes pulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+
+  /* Windows */
+  .window-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 200; align-items: center; justify-content: center; }
+  .window-overlay.open { display: flex; }
+  .xp-window { width: min(740px, 94vw); max-height: 85vh; background: #ece9d8; border: 2px solid #0054e3; border-radius: 8px 8px 4px 4px; box-shadow: 4px 4px 0 rgba(0,0,0,0.4); overflow: hidden; animation: windowOpen 0.2s ease; display: flex; flex-direction: column; }
+  @keyframes windowOpen { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .title-bar { background: linear-gradient(180deg, #2275d7 0%, #1553bd 8%, #1553bd 92%, #0f3fa0 100%); padding: 6px 8px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .title-bar-icon { font-size: 16px; }
+  .title-bar-text { font-family: 'Fredoka One', cursive; color: white; font-size: 14px; flex: 1; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+  .title-bar-buttons { display: flex; gap: 3px; }
+  .tb-btn { width: 21px; height: 21px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.5); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: #000; background: linear-gradient(180deg, #f0f0f0 0%, #d8d8d8 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7); font-family: 'Patrick Hand', cursive; }
+  .tb-btn.close { background: linear-gradient(180deg, #f06060 0%, #d83030 100%); color: white; }
+  .tb-btn:hover { filter: brightness(1.1); }
+
+  .address-bar { background: white; border-bottom: 1px solid #aaa; padding: 4px 10px; font-size: 12px; color: #333; font-family: 'Patrick Hand', cursive; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .window-content { padding: 24px; overflow-y: auto; flex: 1; background: #ece9d8; }
+  .window-content::-webkit-scrollbar { width: 16px; }
+  .window-content::-webkit-scrollbar-track { background: #ece9d8; border-left: 1px solid #aaa; }
+  .window-content::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #d4d0c8, #b8b4a8); border: 1px solid #888; }
+
+  /* About */
+  .about-content h1 { font-family: 'Fredoka One', cursive; font-size: 34px; color: #cc2255; margin-bottom: 4px; }
+  .tagline { font-size: 14px; color: #555; margin-bottom: 20px; font-style: italic; }
+  .about-content p { font-size: 15px; line-height: 1.75; color: #2a2a2a; margin-bottom: 14px; }
+  .about-content strong { color: #cc2255; }
+  .published-in { margin-top: 20px; background: white; border: 2px solid #e0dbd0; border-radius: 6px; padding: 14px 16px; }
+  .published-in h3 { font-family: 'Fredoka One', cursive; font-size: 13px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .pub-logos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pub-pill { background: #f0ede5; border: 1px solid #c8c0b0; border-radius: 20px; padding: 4px 12px; font-size: 13px; color: #333; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag { padding: 4px 14px; border-radius: 20px; font-size: 13px; font-family: 'Fredoka One', cursive; color: white; }
+
+  /* Writing */
+  .section-title-xp { font-family: 'Fredoka One', cursive; font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; color: #222; }
+  .writing-list { display: flex; flex-direction: column; gap: 10px; }
+  .writing-item { background: white; border: 2px solid #d0c8b8; border-radius: 4px; padding: 13px 16px; cursor: pointer; transition: all 0.15s; display: flex; align-items: flex-start; gap: 12px; text-decoration: none; color: inherit; }
+  .writing-item:hover { border-color: #2275d7; background: #f0f4ff; transform: translateX(3px); }
+  .writing-file-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .writing-info h3 { font-family: 'Fredoka One', cursive; font-size: 15px; color: #1a1a2e; margin-bottom: 3px; line-height: 1.3; }
+  .writing-info .pub-label { font-size: 12px; color: #888; margin-top: 4px; }
+  .writing-tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; color: white; margin-top: 5px; font-family: 'Fredoka One', cursive; }
+
+  /* Whack */
+  .whack-header { background: #000; color: white; padding: 20px; border-radius: 4px; margin-bottom: 20px; text-align: center; }
+  .whack-header h1 { font-family: 'Fredoka One', cursive; font-size: 42px; color: #ff3860; letter-spacing: 6px; }
+  .whack-header p { font-size: 13px; color: #aaa; margin-top: 6px; line-height: 1.5; }
+  .whack-header .founder { color: #ff3860; font-weight: bold; }
+  .whack-desc { background: white; border: 2px solid #222; border-radius: 4px; padding: 14px 16px; margin-bottom: 20px; font-size: 14px; line-height: 1.6; color: #333; }
+  .whack-desc strong { color: #ff3860; }
+  .whack-photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+  .whack-photo { aspect-ratio: 1; overflow: hidden; border: 2px solid #222; border-radius: 4px; background: #111; }
+  .whack-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; display: block; }
+  .whack-photo:hover img { transform: scale(1.05); }
+  .whack-link { display: flex; align-items: center; gap: 12px; background: #ff3860; color: white; padding: 14px 16px; border-radius: 4px; text-decoration: none; font-family: 'Fredoka One', cursive; font-size: 16px; transition: all 0.15s; border: 2px solid #000; }
+  .whack-link:hover { background: #000; transform: translate(-2px,-2px); box-shadow: 4px 4px 0 #ff3860; }
+</style>
+</head>
+<body>
+
+<div class="desktop">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
+  <div class="hill"></div>
+
+  <div class="desktop-icons">
+    <div class="page-label">✦ Angel Agbontaen — Portfolio ✦</div>
+    <div class="folders-row">
+
+      <div class="folder-wrapper" onclick="openWindow('about')">
+        <div class="folder">
+          <svg class="folder-svg" viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10,28 Q10,18 20,18 L60,18 Q68,18 72,26 L80,38 L150,38 Q158,38 158,46 L158,118 Q158,126 150,126 L10,126 Q2,126 2,118 L2,36 Q2,28 10,28 Z" fill="#f4a0b0" stroke="#d4607a" stroke-width="2"/>
+            <path d="M2,44 L158,44 L158,118 Q158,126 150,126 L10,126 Q2,126 2,118 Z" fill="#f7bcc8" stroke="#d4607a" stroke-width="1.5"/>
+            <path d="M8,44 L152,44 L152,50 Q80,55 8,50 Z" fill="rgba(255,255,255,0.35)"/>
+            <text x="80" y="75" class="folder-text" fill="#8b1a35" stroke="#f7bcc8">ANGEL</text>
+            <text x="80" y="100" class="folder-text" fill="#8b1a35" stroke="#f7bcc8" font-size="13">AGBONTAEN</text>
+          </svg>
+        </div>
+        <div class="folder-label">Angel Agbontaen</div>
+      </div>
+
+      <div class="folder-wrapper" onclick="openWindow('writing')">
+        <div class="folder">
+          <svg class="folder-svg" viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10,28 Q10,18 20,18 L60,18 Q68,18 72,26 L80,38 L150,38 Q158,38 158,46 L158,118 Q158,126 150,126 L10,126 Q2,126 2,118 L2,36 Q2,28 10,28 Z" fill="#a0c4f4" stroke="#3a7ad4" stroke-width="2"/>
+            <path d="M2,44 L158,44 L158,118 Q158,126 150,126 L10,126 Q2,126 2,118 Z" fill="#c4dcf8" stroke="#3a7ad4" stroke-width="1.5"/>
+            <path d="M8,44 L152,44 L152,50 Q80,55 8,50 Z" fill="rgba(255,255,255,0.35)"/>
+            <line x1="30" y1="68" x2="130" y2="68" stroke="#7aaade" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <line x1="30" y1="80" x2="130" y2="80" stroke="#7aaade" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <line x1="30" y1="92" x2="130" y2="92" stroke="#7aaade" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <text x="80" y="115" class="folder-text" fill="#1a3d8b" stroke="#c4dcf8" font-size="20">WRITING</text>
+          </svg>
+        </div>
+        <div class="folder-label">Writing</div>
+      </div>
+
+      <div class="folder-wrapper" onclick="openWindow('whack')">
+        <div class="folder">
+          <svg class="folder-svg" viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10,28 Q10,18 20,18 L60,18 Q68,18 72,26 L80,38 L150,38 Q158,38 158,46 L158,118 Q158,126 150,126 L10,126 Q2,126 2,118 L2,36 Q2,28 10,28 Z" fill="#c4a0f0" stroke="#7030cc" stroke-width="2"/>
+            <path d="M2,44 L158,44 L158,118 Q158,126 150,126 L10,126 Q2,126 2,118 Z" fill="#d8c0f8" stroke="#7030cc" stroke-width="1.5"/>
+            <path d="M8,44 L152,44 L152,50 Q80,55 8,50 Z" fill="rgba(255,255,255,0.35)"/>
+            <text x="80" y="78" class="folder-text" fill="#3d0080" stroke="#d8c0f8" font-size="20">WHACK</text>
+            <text x="80" y="105" class="folder-text" fill="#3d0080" stroke="#d8c0f8" font-size="14">MAGAZINE</text>
+          </svg>
+        </div>
+        <div class="folder-label">Whack Magazine</div>
+      </div>
+
+    </div>
+  </div>
+  <div class="hint">📂 Click a folder to open it</div>
+</div>
+
+<div class="taskbar">
+  <div class="start-btn">🪟 start</div>
+  <div class="taskbar-time" id="clock">12:00 PM</div>
+</div>
+
+<!-- ABOUT -->
+<div class="window-overlay" id="window-about" onclick="handleOverlayClick(event,'about')">
+  <div class="xp-window">
+    <div class="title-bar">
+      <span class="title-bar-icon">📁</span>
+      <span class="title-bar-text">Angel Agbontaen — About</span>
+      <div class="title-bar-buttons">
+        <div class="tb-btn">_</div><div class="tb-btn">□</div>
+        <div class="tb-btn close" onclick="closeWindow('about')">✕</div>
+      </div>
+    </div>
+    <div class="address-bar">🏠 C:\Portfolio\Angel Agbontaen\</div>
+    <div class="window-content about-content">
+      <h1>Angel Agbontaen</h1>
+      <p class="tagline">✍️ Journalist · Stylist · Visual Curator · Founder of Whack Magazine</p>
+      <p>Angel Agbontaen is a journalist, stylist and visual curator with a vision to <strong>amplify underrepresented voices in art and fashion</strong>. She has published work in <strong>The Review of Journalism, FORM, CanCulture</strong> and more, and is the <strong>founder and editor-in-chief of Whack Magazine</strong>.</p>
+      <p>Angel completed her <strong>Bachelor of Journalism with a minor in Fashion Studies</strong> at Toronto Metropolitan University (formerly Ryerson). Her work is inspired by Nigerian stories, art and fashion, as well as styles emerging from the wider Black diaspora.</p>
+      <p>Through her journalism, editorial and styling practice, she aims to bring these influences to the forefront of fashion conversations. When she's not writing or playing with clothes, Angel is dreaming big with a pack of Kinder Buenos by her side. 🍫</p>
+      <div class="published-in">
+        <h3>📰 Published In</h3>
+        <div class="pub-logos">
+          <span class="pub-pill">The Review of Journalism</span>
+          <span class="pub-pill">FORM Magazine</span>
+          <span class="pub-pill">CanCulture</span>
+          <span class="pub-pill">Deeds Magazine</span>
+          <span class="pub-pill">Tdot Community</span>
+          <span class="pub-pill">Substack</span>
+          <span class="pub-pill">Gash FM</span>
+          <span class="pub-pill">Whack Magazine</span>
+        </div>
+      </div>
+      <a href="https://angelagbontaen.substack.com" target="_blank" style="display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:12px 22px;background:#ff6719;border:2px solid #000;border-radius:6px;text-decoration:none;font-family:'Fredoka One',cursive;font-size:16px;color:white;transition:all 0.15s;box-shadow:3px 3px 0 #000;" onmouseover="this.style.transform='translate(-2px,-2px)';this.style.boxShadow='5px 5px 0 #000'" onmouseout="this.style.transform='';this.style.boxShadow='3px 3px 0 #000'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+        Read on Substack →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- WRITING -->
+<div class="window-overlay" id="window-writing" onclick="handleOverlayClick(event,'writing')">
+  <div class="xp-window">
+    <div class="title-bar">
+      <span class="title-bar-icon">📝</span>
+      <span class="title-bar-text">Writing — Selected Works</span>
+      <div class="title-bar-buttons">
+        <div class="tb-btn">_</div><div class="tb-btn">□</div>
+        <div class="tb-btn close" onclick="closeWindow('writing')">✕</div>
+      </div>
+    </div>
+    <div class="address-bar">📝 C:\Portfolio\Writing\</div>
+    <div class="window-content">
+      <div class="section-title-xp">📂 Published Articles (12)</div>
+      <div class="writing-list">
+
+        <a class="writing-item" href="https://open.substack.com/pub/angelagbontaen/p/in-the-archive-naues-curated-world?utm_campaign=post-expanded-share&utm_medium=post%20viewer" target="_blank">
+          <div class="writing-file-icon">📄</div>
+          <div class="writing-info">
+            <h3>In The Archive: Naue's Curated World of Hysteric Glamour and 90's Japanese Fashion</h3>
+            <div class="pub-label">Substack</div>
+            <span class="writing-tag" style="background:#8e44ad">Fashion</span>
+          </div>
+        </a>
+
+        <a class="writing-item" href="https://open.substack.com/pub/angelagbontaen/p/poeticizing-her-wardrobe?r=6jookw&utm_medium=ios&shareImageVariant=overlay" target="_blank">
+          <div class="writing-file-icon">📄</div>
+          <div class="writing-info">
+            <h3>Poeticizing Her Wardrobe</h3>
+            <div class="pub-label">Substack</div>
+            <span class="writing-tag" style="background:#e83e8c">Style</span>
+          </div>
+        </a>
+
+        <a class="writing-item" href="https://substack.com/@angelagbontaen/note/p-189274380?utm_source=notes-share-action&r=6jookw" target="_blank">
+          <div class="writing-file-icon">📄</div>
+          <div class="writing-info">
+            <h3>Run Away Bunny Bell: Lucila Safdie's FW26 Exploration of Girlhood</h3>
+            <div class="pub-label">Substack</div>
+            <span class="writing-tag" style="background:#e8740a">Fashion Week</span>
+          </div>
+        </a>
+
+        <a class="writing-item" href="https://open.substack.com/pub/angelagbontaen/p/were-all-thinking-too-much?r=6jookw&utm_medium=ios&shareImageVariant=overlay" target="_blank">
+          <div class="writing-file-icon">📄</div>
+          <div class="writing-info">
+            <h3>We're All Thinking Too Much</h3>
+            <div class="pub-label">Substack</div>
+            <span class="writing-tag" style="background:#3a6fd8">Essay</span>
+          </div>
+        </a>
+
+        <a class="writing-item" href="https://canculturemag.com/arts/what-happens-when-the-mud-settles/" target="_blank">
+          <div class="writing-file-icon">📄</div>
+          <div class="writing-info">
+            <h3>What Happens When the Mud Settles?</h3>
+            <div class="pub-label">CanCulture Magazine</div>
+            <span class="writing-tag" style="background:#17a2b8">Arts & Culture</span>
+          </div>
+        </a>
+
+        <a class="writing-item" href="https://reviewofjournalism.ca/love-journalism/" target="_blank">
+          <div class="writing-file-icon">📄</div>
+          <div class="writing-info">
+            <h3>Love & Journalism</h3>
+            <div class="pub-label">The Review of Journalism</div>
+            <span class="writing-tag" style="background:#e83e8c">Opinion</span>
+          </div>
+        </a>
+
+        <a class="writing-item" href="https://www.deedsmag.com/stories/ttyl-celebrates-two-years-of-freedom-love-and-sound" target="_blank">
+          <div class="writing-file-icon">📄</div>
+          <div class="writing-info">
+            <h3>TTYL Celebrates Two Years of Freedom, Love and Sound</h3>
+            <div class="pub-label">Deeds Magazine</div>
+            <span class="writing-tag" style="background:#28a745">Music</span>
+          </div>
+        </a>
+
+        <a class="writing-item" href="https://tdotcommunity.ca/project/the-art-of-being-an-artist/" target="_blank">
+          <div class="writing-file-icon">📄</div>
+          <div class="writing-info">
+            <h3>The Art of Being an Artist</h3>
+            <div class="pub-label">Tdot Community</div>
+            <span class="writing-tag" style="background:#8e44ad">Profile</span>
+          </div>
+        </a>
+
+        <a class="writing-item" href="https://reviewofjournalism.ca/free-as-a-zine/" target="_blank">
+          <div class="writing-file-icon">📄</div>
+          <div class="writing-info">
+            <h3>Free as a Zine</h3>
+            <div class="pub-label">The Review of Journalism</div>
+            <span class="writing-tag" style="background:#e8740a">Culture</span>
+          </div>
+        </a>
+
+        <a class="writing-item" href="https://reviewofjournalism.ca/not-talked-about/" target="_blank">
+          <div class="writing-file-icon">📄</div>
+          <div class="writing-info">
+            <h3>Not Talked About</h3>
+            <div class="pub-label">The Review of Journalism</div>
+            <span class="writing-tag" style="background:#3a6fd8">Feature</span>
+          </div>
+        </a>
+
+        <a class="writing-item" href="https://open.substack.com/pub/angelagbontaen/p/exploring-the-uniform-inside-spencer?utm_campaign=post-expanded-share&utm_medium=post%20viewer" target="_blank">
+          <div class="writing-file-icon">📄</div>
+          <div class="writing-info">
+            <h3>Exploring the Uniform Inside Spencer Badu's Showroom</h3>
+            <div class="pub-label">Substack</div>
+            <span class="writing-tag" style="background:#8e44ad">Fashion</span>
+          </div>
+        </a>
+
+        <a class="writing-item" href="https://www.instagram.com/gashfm/p/DPHPr3iEU8f/?hl=en" target="_blank">
+          <div class="writing-file-icon">🎙️</div>
+          <div class="writing-info">
+            <h3>A Conversation with Thirteendegrees</h3>
+            <div class="pub-label">Gash FM</div>
+            <span class="writing-tag" style="background:#28a745">Interview</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHACK -->
+<div class="window-overlay" id="window-whack" onclick="handleOverlayClick(event,'whack')">
+  <div class="xp-window">
+    <div class="title-bar">
+      <span class="title-bar-icon">🗞️</span>
+      <span class="title-bar-text">Whack Magazine — Founder & Editor-in-Chief</span>
+      <div class="title-bar-buttons">
+        <div class="tb-btn">_</div><div class="tb-btn">□</div>
+        <div class="tb-btn close" onclick="closeWindow('whack')">✕</div>
+      </div>
+    </div>
+    <div class="address-bar">🗞️ C:\Portfolio\Whack Magazine\</div>
+    <div class="window-content">
+      <div class="whack-header">
+        <h1>WHACK</h1>
+        <p>Independent Fashion Magazine<br>Founded &amp; Edited by <span class="founder">Angel Agbontaen</span></p>
+      </div>
+      <div class="whack-desc">
+        <strong>Whack Magazine</strong> is an independent fashion magazine that showcases the fashion of people in cities around the world. For the debut issue, Angel covered <strong>London</strong> — photographing real people and their relationship with style on the street. All images photographed by Angel Agbontaen.
+      </div>
+      <div class="section-title-xp">📸 Issue 1 — London</div>
+      <div class="whack-photo-grid">
+        <div class="whack-photo"><img src="https://64.media.tumblr.com/4f805fe8675a79b1c6ae41e03e804472/tumblr_inline_t8q4s9CgFU1xdrwvp_500.jpg" alt="Whack Magazine" loading="lazy"></div>
+        <div class="whack-photo"><img src="https://64.media.tumblr.com/e8103f39802e68fa68f0f085841bbc24/tumblr_inline_t8q4xyucK51xdrwvp_500.jpg" alt="Whack Magazine" loading="lazy"></div>
+        <div class="whack-photo"><img src="https://64.media.tumblr.com/7818e3c6d13b2f01c44517e33a74905b/tumblr_inline_t8q4yaHeaA1xdrwvp_500.jpg" alt="Whack Magazine" loading="lazy"></div>
+        <div class="whack-photo"><img src="https://64.media.tumblr.com/700e96eebcea77a8a4ee4e80a0002a9d/tumblr_inline_t8q4ygtTQ91xdrwvp_500.jpg" alt="Whack Magazine" loading="lazy"></div>
+        <div class="whack-photo"><img src="https://64.media.tumblr.com/c78a0ab72b97028acf35c3aaa069ad45/tumblr_inline_t8q4ynzOAe1xdrwvp_500.jpg" alt="Whack Magazine" loading="lazy"></div>
+        <div class="whack-photo"><img src="https://64.media.tumblr.com/b9fc41c65f901e49ea1f75f4fb9df444/tumblr_inline_t8q4yt8jcL1xdrwvp_500.jpg" alt="Whack Magazine" loading="lazy"></div>
+        <div class="whack-photo"><img src="https://64.media.tumblr.com/1ce2125c4de8de7fe0ad46cdd8a051cb/tumblr_inline_t8q4z9ui431xdrwvp_500.jpg" alt="Whack Magazine" loading="lazy"></div>
+        <div class="whack-photo"><img src="https://64.media.tumblr.com/e4cddd7a1fe5b20b272eeaaf843007d2/tumblr_inline_t8q4zjkq5S1xdrwvp_500.jpg" alt="Whack Magazine" loading="lazy"></div>
+        <div class="whack-photo"><img src="https://64.media.tumblr.com/1abc2e48f8767b9ffe7c225e5860b239/tumblr_inline_t8q4zpT4IU1xdrwvp_500.jpg" alt="Whack Magazine" loading="lazy"></div>
+      </div>
+      <a class="whack-link" href="https://issuu.com/wdymwhack/docs/wdym_whack_london-_issue_1" target="_blank">
+        🗞️ Read Issue 1 in Full on Issuu →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    let h = now.getHours(), m = now.getMinutes();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    document.getElementById('clock').textContent = `${h}:${String(m).padStart(2,'0')} ${ampm}`;
+  }
+  updateClock(); setInterval(updateClock, 30000);
+
+  function openWindow(id) { document.getElementById('window-' + id).classList.add('open'); }
+  function closeWindow(id) { document.getElementById('window-' + id).classList.remove('open'); }
+  function handleOverlayClick(e, id) { if (e.target === document.getElementById('window-' + id)) closeWindow(id); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.window-overlay.open').forEach(w => w.classList.remove('open')); });
+  document.querySelectorAll('.folder-wrapper').forEach(f => {
+    f.addEventListener('click', function() { document.querySelectorAll('.folder-wrapper').forEach(x => x.classList.remove('selected')); this.classList.add('selected'); });
+  });
+</script>
+</body>
+</html>
